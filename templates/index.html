@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DocuMitra AI — Understand official documents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">D</span><span>DocuMitra<span class="brand-ai"> AI</span></span></a>
+    <span class="top-note">Official documents, made understandable</span>
+    <span class="privacy-pill"><span class="dot"></span> Private by design</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR DOCUMENT COMPANION</div>
+      <h1>Understand the fine print.<br><span>Know what to do next.</span></h1>
+      <p>Upload a government notice or official circular. Get a clear explanation in Telugu, English, or both.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="upload-panel panel">
+        <div class="section-heading">
+          <div><span class="step">01</span><h2>Upload your document</h2></div>
+          <span class="file-limit">PDF or photo · up to 10 MB</span>
+        </div>
+        <label class="dropzone" id="dropzone" for="documentInput">
+          <span class="upload-icon">↑</span>
+          <strong>Choose a document to explain</strong>
+          <span>Drag and drop a PDF or image here, or <b>browse files</b></span>
+          <small>Supported: PDF, PNG, JPG, JPEG</small>
+        </label>
+        <input id="documentInput" type="file" accept=".pdf,image/png,image/jpeg" hidden>
+        <div class="file-row" id="fileRow" hidden><span class="file-symbol">▤</span><span id="fileName"></span><button id="removeFile" class="text-button" type="button">Remove</button></div>
+
+        <div class="settings-row">
+          <div><label for="languageSelect">Explanation language</label><select id="languageSelect"><option value="both">Telugu + English</option><option value="telugu">Telugu</option><option value="english">English</option></select></div>
+          <button id="analyzeBtn" class="primary-button" disabled>Explain my document <span>→</span></button>
+        </div>
+        <div class="progress-wrap" id="progressWrap" hidden><div class="progress-track"><div id="progressBar"></div></div><p id="progressText">Preparing document…</p></div>
+        <p class="privacy-note">Your document is processed for this request and is not saved by this demo application. Avoid uploading real sensitive documents during testing.</p>
+      </div>
+
+      <aside class="side-panel">
+        <div class="side-card">
+          <span class="side-icon">✦</span><h3>Made for clarity</h3>
+          <p>Turn dense official language into practical next steps.</p>
+          <ul><li>Important dates and amounts</li><li>Actions you may need to take</li><li>Unusual terms to review</li></ul>
+        </div>
+        <div class="side-card mini"><strong>Built for local communities</strong><p>Designed with Telugu-speaking readers in mind.</p><span class="language-tags">తెలుగు <i>·</i> English</span></div>
+      </aside>
+    </section>
+
+    <section class="results" id="results" hidden>
+      <div class="results-heading"><div><span class="step">02</span><h2>Your document, explained</h2></div><span class="document-type" id="documentType"></span></div>
+      <div class="result-grid">
+        <article class="result-card summary-card"><div class="card-title"><span>✧</span><h3>Simple summary</h3></div><ul id="summaryList"></ul></article>
+        <article class="result-card"><div class="card-title"><span>▦</span><h3>Important facts</h3></div><div id="factsList"></div></article>
+        <article class="result-card"><div class="card-title"><span>✓</span><h3>Your next steps</h3></div><div id="checklist" class="checklist"></div></article>
+        <article class="result-card"><div class="card-title"><span>⚑</span><h3>Risk Warnings & Safety Alerts</h3></div><div id="warningsList"></div></article>
+      </div>
+      <article class="result-card chat-card">
+        <div class="card-title"><span>✳</span><h3>Ask this document</h3></div>
+        <p class="muted">Answers are based only on the uploaded document and should include supporting quotes.</p>
+        <div class="chat-messages" id="chatMessages"><div class="assistant-message">Ask a question about a deadline, amount, eligibility condition or required action.</div></div>
+        <form id="chatForm" class="chat-form"><input id="chatQuestion" placeholder="e.g. What is the last date to apply?" autocomplete="off" required><button class="primary-button" type="submit">Ask →</button></form>
+      </article>
+      <p class="disclaimer" id="disclaimer"></p>
+      <p class="limitations" id="limitations"></p>
+    </section>
+    <div class="error-toast" id="errorToast" role="alert" hidden></div>
+  </main>
+  <footer><span>DocuMitra AI</span><span>AI can make mistakes. Verify important information with the issuing authority.</span></footer>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
